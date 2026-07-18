@@ -1,0 +1,32 @@
+---kode script---
+
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local kickEvent = replicatedStorage:WaitForChild("KickEvent")
+
+-- [UBAH INI]: Masukkan Username Roblox Anda sendiri di dalam tanda kutip ini
+-- [CHANGE THIS]: Enter your own Roblox Username inside these quotes
+local ADMIN_USERNAME = "refan2020207" 
+
+kickEvent.OnServerEvent:Connect(function(player, targetName, kickReason)
+
+	-- 1. FITUR KEAMANAN: Cek apakah yang mengirim perintah ini adalah Admin?
+	-- 1. SECURITY FEATURE: Check whether the person sending this command is an Admin?
+	if player.Name ~= ADMIN_USERNAME then
+		warn("SECURITY ALERT: " .. player.Name .. " attempted to trigger KickEvent illegally!")
+		return -- Hentikan proses jika bukan admin (Anti-Exploit)
+	end
+
+	-- 2. Cari target pemain di dalam server
+	-- 2. Find the target player in the server
+	local targetPlayer = game:GetService("Players"):FindFirstChild(targetName)
+
+	if targetPlayer then
+		-- 3. Eksekusi Kick
+		if kickReason == "" then
+			kickReason = "No reason provided by Admin."
+		end
+
+		targetPlayer:Kick("\n🛡️ Server Moderation 🛡️\nYou have been kicked from the server.\nReason: " .. kickReason)
+		print("Admin " .. player.Name .. " successfully kicked " .. targetName)
+	end
+end)

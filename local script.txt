@@ -1,0 +1,20 @@
+---Kode local script---
+
+local button = script.Parent
+local frame = button.Parent
+local targetInput = frame:WaitForChild("TargetInput")
+local reasonInput = frame:WaitForChild("ReasonInput")
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local kickEvent = replicatedStorage:WaitForChild("KickEvent")
+
+button.MouseButton1Click:Connect(function()
+	local targetName = targetInput.Text
+	local kickReason = reasonInput.Text
+
+	-- Hanya kirim ke server jika nama target tidak kosong
+	-- Only send to server if target name is not empty
+	if targetName ~= "" then
+		-- Mengirim sinyal ke Server Script
+		kickEvent:FireServer(targetName, kickReason)
+	end
+end)
